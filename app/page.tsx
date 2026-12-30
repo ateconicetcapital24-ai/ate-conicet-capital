@@ -1,60 +1,21 @@
-const instagram = "https://www.instagram.com/ateconicetcapitalok/";
-const sections = [
-  { title: "Institucional", intro: "Conocé nuestra organización, sus espacios y herramientas.", links: ["Junta Interna Electa", "Memoria", "Boletines de la Junta Interna", "Comisiones"] },
-  { title: "Cuerpos de delegados", intro: "Organización y representación en los distintos lugares de trabajo.", links: ["Centenario - FAUBA", "CITRA", "CNEA - UNSAM", "Exactas - IBYME - INGEBI", "Filosofía y Letras", "Saavedra 15", "Sede Central", "Sociales"] },
-  { title: "Acción social", intro: "Iniciativas y herramientas para acompañarnos.", links: ["Servicios", "Campañas: kits escolares, colonia y regalos"] },
-  { title: "Evaluación", intro: "Materiales para acompañar los procesos de evaluación.", links: ["Modelos de recursos de reconsideración"] },
-  { title: "Formación", intro: "Materiales, encuentros y propuestas de formación sindical." , links: ["Próximamente: materiales y actividades"] },
-  { title: "Gremiales", intro: "Normativa y herramientas para la vida gremial.", links: ["Reglamentos y Estatutos"] },
-  { title: "Descuentos", intro: "Convenios y beneficios para afiliadas y afiliados.", links: ["Convenios y beneficios"] },
-  { title: "Contacto", intro: "Canales para comunicarte con la Junta Interna.", links: ["Correo electrónico", "Redes sociales"] }
-];
-
-function Arrow() { return <span aria-hidden="true">↗</span>; }
-
-export default function Home() {
-  return (
-    <main>
-      <div className="topline"><div className="container top-inner"><span>ATE · CONICET · CAPITAL</span><a href={instagram} target="_blank" rel="noreferrer">Instagram <Arrow /></a></div></div>
-      <header className="container header">
-        <a className="brand" href="#inicio" aria-label="ATE CONICET Capital, inicio"><span className="brand-mark">ATE</span><span className="brand-name">CONICET <b>CAPITAL</b></span></a>
-        <nav aria-label="Navegación principal"><a href="#institucional">Institucional</a><a href="#secciones">Áreas</a><a href="#contacto">Contacto</a></nav>
-        <a className="button button-small" href="#afiliacion">Quiero afiliarme <Arrow /></a>
-      </header>
-
-      <section className="hero" id="inicio">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow"><span /> JUNTA INTERNA · ATE CONICET CAPITAL</p>
-            <h1>La organización<br />se construye <em>entre</em><br />todas y todos.</h1>
-            <p className="hero-lead">Un espacio colectivo para defender nuestros derechos, fortalecer la organización y construir mejores condiciones de trabajo en el CONICET.</p>
-            <div className="hero-actions"><a className="button" href="#afiliacion">Quiero afiliarme <Arrow /></a><a className="text-link" href="#institucional">Conocé la Junta Interna <span>↓</span></a></div>
-          </div>
-          <div className="hero-art" aria-label="ATE CONICET Capital">
-            <div className="art-circle circle-one" /><div className="art-circle circle-two" />
-            <div className="art-label">ORGANIZACIÓN<br />· SOLIDARIDAD ·<br />LUCHA COLECTIVA</div>
-            <div className="art-big">ATE<span>+</span></div>
-            <div className="art-bottom">CONICET CAPITAL <span>✳</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="ticker" aria-label="Nuestros principios"><div className="container ticker-inner"><span>DEFENSA DE LO PÚBLICO</span><b>✳</b><span>DERECHOS LABORALES</span><b>✳</b><span>ORGANIZACIÓN COLECTIVA</span><b>✳</b><span>CIENCIA Y SOBERANÍA</span></div></section>
-
-      <section className="section container" id="institucional">
-        <div className="section-heading"><div><p className="eyebrow">QUIÉNES SOMOS</p><h2>Una Junta Interna<br /><em>en movimiento.</em></h2></div><p className="section-intro">Somos trabajadoras y trabajadores organizados en ATE dentro del CONICET. Construimos representación, solidaridad y acción colectiva desde cada lugar de trabajo.</p></div>
-        <div className="memory-feature"><div><p className="eyebrow light">MEMORIA Y BALANCE</p><h3>La historia de lo que hacemos, también construye lo que viene.</h3><p>Compartimos documentos de nuestra acción gremial y los pasos que fuimos dando colectivamente.</p></div><div className="memory-links"><a href="https://drive.google.com/file/d/1DlraQuwxdAMXFaOSL-ugp9e5NkPvaIjE/view?usp=sharing" target="_blank" rel="noreferrer"><span>2024—2026</span><b>Balance de nuestra acción gremial <Arrow /></b></a><a href="https://drive.google.com/file/d/1BVNQSYAJk80RqDGLo9Vpfqgsb4Zayu73/view?usp=sharing" target="_blank" rel="noreferrer"><span>2024</span><b>Memoria anual <Arrow /></b></a></div></div>
-      </section>
-
-      <section className="section section-soft" id="secciones"><div className="container"><div className="section-heading compact"><div><p className="eyebrow">RECURSOS Y ORGANIZACIÓN</p><h2>Todo lo que<br /><em>necesitás saber.</em></h2></div><p className="section-intro">Recorré nuestras áreas y encontrá información, documentos y herramientas.</p></div>
-        <div className="cards">{sections.map((section, index) => <article className="info-card" key={section.title}><div className="card-number">{String(index + 1).padStart(2, "0")} <span>↗</span></div><h3>{section.title}</h3><p>{section.intro}</p><ul>{section.links.map(link => <li key={link}>{link}</li>)}</ul></article>)}</div>
-      </div></section>
-
-      <section className="social-section container"><div><p className="eyebrow">SEGUINOS DE CERCA</p><h2>La actualidad<br />también está en <em>redes.</em></h2><p className="section-intro">Novedades, convocatorias y actividades de ATE CONICET Capital.</p><a className="button" href={instagram} target="_blank" rel="noreferrer">Ir a Instagram <Arrow /></a></div><a className="instagram-panel" href={instagram} target="_blank" rel="noreferrer"><span className="ig-icon">◎</span><span className="ig-kicker">NUESTRAS REDES</span><strong>@ateconicetcapitalok</strong><span className="ig-follow">Seguinos para enterarte de las novedades <Arrow /></span></a></section>
-
-      <section className="join" id="afiliacion"><div className="container join-inner"><div><p className="eyebrow light">SUMATE A LA ORGANIZACIÓN</p><h2>Los derechos se<br />defienden <em>en colectivo.</em></h2></div><div className="join-cta"><p>Afiliarte es fortalecer una herramienta colectiva para defender nuestros derechos y construir mejores condiciones de trabajo.</p><a className="button button-white" href="#contacto">Quiero afiliarme <Arrow /></a></div></div></section>
-
-      <footer id="contacto"><div className="container footer-main"><a className="brand footer-brand" href="#inicio"><span className="brand-mark">ATE</span><span className="brand-name">CONICET <b>CAPITAL</b></span></a><div><p className="eyebrow light">CONTACTO</p><p>¿Tenés una consulta o querés acercarte?</p><a href={instagram} target="_blank" rel="noreferrer">Escribinos por Instagram <Arrow /></a></div><div><p className="eyebrow light">REDES SOCIALES</p><a href={instagram} target="_blank" rel="noreferrer">Instagram <Arrow /></a></div></div><div className="container footer-bottom"><span>ATE CONICET CAPITAL</span><span>Organización · Solidaridad · Lucha colectiva</span></div></footer>
-    </main>
-  );
-}
+const email="ateconicetcapital24@gmail.com";
+const instagram="https://www.instagram.com/ateconicetcapitalok/";
+const team=[["Secretaria General","Sol Martínez Duarte"],["Secretario General Adjunto","Gonzalo Sanz Cerbino"],["Secretaria Gremial","Ianina Harari"],["Secretario Administrativo y de Actas","Gabriel Bober"],["Secretaria de Organización","Victoria García"],["Secretaria de Prensa","Magdalena Biota"],["Secretario de Salud Laboral","Marcelo Rodríguez"],["Secretaria de Formación","María Julia Soul"],["Secretaria de Géneros","Macarena Mercado Mott"],["Secretaria de Derechos Humanos","Ana Vélez Rueda"],["Secretario de Acción Social","Esteban Fernández"],["Secretaria de Convenio Colectivo","Florencia Podestá"],["Secretaria de Proceso de Evaluación","María Maneiro"],["Vocal","María Celeste Leal"],["Vocal","Federico Giovannetti"]];
+const delegates=["Centenario - FAUBA","CITRA","CNEA - UNSAM","Exactas - IBYME - INGEBI","Filosofía y Letras","Saavedra 15","Sede Central","Sociales"];
+const areas=[["Acción Social","Servicios","Campañas"],["Evaluación","Modelos de recursos de reconsideración"],["Formación"],["Gremiales","Reglamentos y Estatutos"],["Descuentos","Convenios y beneficios"]];
+const Arrow=()=> <span aria-hidden="true">↗</span>;
+export default function Home(){return <main>
+<div className="topline"><div className="container top-inner"><b>ATE · CONICET · CAPITAL</b><a href={instagram} target="_blank" rel="noreferrer">Instagram <Arrow/></a></div></div>
+<header className="container header"><a className="brand" href="#inicio"><span className="brand-symbol">ATE</span><span className="brand-name">CONICET <b>CAPITAL</b></span></a><nav><a href="#inicio">Inicio</a><a href="#institucional">Institucional</a><a href="#delegados">Delegados</a><a href="#areas">Áreas</a><a href="#contacto">Contacto</a></nav><a className="button small" href="#afiliacion">QUIERO AFILIARME <Arrow/></a></header>
+<section className="hero" id="inicio"><div className="container hero-grid"><div><p className="eyebrow">JUNTA INTERNA · ATE CONICET CAPITAL</p><h1>Una Junta Interna<br/>amplia, plural y<br/><em>en movimiento.</em></h1><p className="lead">Un espacio colectivo para defender nuestros derechos, fortalecer la organización y construir mejores condiciones de trabajo en el CONICET.</p><a className="button" href="#afiliacion">QUIERO AFILIARME <Arrow/></a></div><div className="hero-art"><span className="art-note">AMPLITUD · UNIDAD<br/>ORGANIZACIÓN COLECTIVA</span><strong>ATE<span>+</span></strong><span className="art-foot">CONICET CAPITAL ✳</span></div></div></section>
+<div className="principles"><div className="container principles-inner"><span>AMPLITUD</span><i>✳</i><span>UNIDAD</span><i>✳</i><span>ORGANIZACIÓN COLECTIVA</span><i>✳</i><span>DEFENSA DE LO PÚBLICO</span></div></div>
+<section className="section container" id="institucional"><div className="heading"><div><p className="eyebrow">01 · INSTITUCIONAL</p><h2>Junta Interna<br/><em>Electa.</em></h2></div><p className="intro">Una Junta Interna construida desde la amplitud y la unidad, con un programa de organización colectiva, defensa de derechos y participación en cada lugar de trabajo.</p></div>
+<div className="team-grid">{team.map(([role,name],i)=><article className="person" key={name}><span>{String(i+1).padStart(2,"0")}</span><p>{role}</p><h3>{name}</h3></article>)}</div>
+<div className="subheading"><div><p className="eyebrow">MEMORIA</p><h3>Lo construido, <em>en documentos.</em></h3></div></div>
+<div className="docs"><a href="https://drive.google.com/file/d/1DlraQuwxdAMXFaOSL-ugp9e5NkPvaIjE/view?usp=sharing" target="_blank" rel="noreferrer"><small>2024—2026 · BALANCE</small><b>Balance de nuestra acción gremial</b><span>Consultar documento ↗</span></a><a href="https://drive.google.com/file/d/1BVNQSYAJk80RqDGLo9Vpfqgsb4Zayu73/view?usp=sharing" target="_blank" rel="noreferrer"><small>2024 · MEMORIA</small><b>Memoria 2024</b><span>Consultar documento ↗</span></a></div>
+<div className="secondary"><article><p className="eyebrow">BOLETINES</p><h3>Boletines de la Junta Interna</h3><p>Información y novedades de nuestra organización.</p></article><article><p className="eyebrow">COMISIONES</p><h3>Comisiones de trabajo</h3><p>Espacios de participación y construcción colectiva.</p></article></div></section>
+<section className="soft" id="delegados"><div className="container section"><div className="heading"><div><p className="eyebrow">02 · ORGANIZACIÓN EN LOS LUGARES DE TRABAJO</p><h2>Cuerpos de<br/><em>delegados.</em></h2></div><p className="intro">La organización se construye en cada sede, instituto y espacio de trabajo.</p></div><div className="delegate-grid">{delegates.map((name,i)=><div className="delegate" key={name}><span>{String(i+1).padStart(2,"0")}</span><b>{name}</b><strong>↗</strong></div>)}</div></div></section>
+<section className="section container" id="areas"><div className="heading"><div><p className="eyebrow">03—07 · RECURSOS Y HERRAMIENTAS</p><h2>Nuestras áreas<br/><em>de trabajo.</em></h2></div><p className="intro">Información, herramientas y propuestas para acompañar la vida laboral y gremial.</p></div><div className="area-grid">{areas.map(([name,...items],i)=><article className="area" key={name}><span>0{i+3}</span><h3>{name}</h3><ul>{items.map(item=><li key={item}>{item}</li>)}</ul></article>)}</div></section>
+<section className="join" id="afiliacion"><div className="container join-inner"><div><p className="eyebrow light">SUMATE A LA ORGANIZACIÓN</p><h2>Los derechos se<br/>defienden <em>en colectivo.</em></h2></div><div><p>Afiliarte es fortalecer una herramienta colectiva para defender nuestros derechos y construir mejores condiciones de trabajo.</p><a className="button white" href={`mailto:${email}?subject=Quiero%20afiliarme%20a%20ATE%20CONICET%20Capital`}>QUIERO AFILIARME <Arrow/></a></div></div></section>
+<section className="contact container" id="contacto"><div><p className="eyebrow">CONTACTO Y REDES</p><h2>La organización<br/>también se construye <em>en red.</em></h2><p className="intro">Escribinos y seguí las novedades, convocatorias y actividades de ATE CONICET Capital.</p></div><div className="contact-box"><small>CORREO ELECTRÓNICO</small><a href={`mailto:${email}`}>{email}</a><small>REDES SOCIALES</small><a href={instagram} target="_blank" rel="noreferrer">@ateconicetcapitalok ↗</a></div></section>
+<footer><div className="container foot"><a className="brand" href="#inicio"><span className="brand-symbol">ATE</span><span className="brand-name">CONICET <b>CAPITAL</b></span></a><span>Junta Interna de ATE CONICET Capital</span><a href={`mailto:${email}`}>{email}</a></div><div className="container bottom">ATE CONICET CAPITAL <a href="#inicio">Volver al inicio ↑</a></div></footer></main>}
